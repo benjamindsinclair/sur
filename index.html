@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUR — Northeast Los Angeles</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap');
+
+    :root {
+      --cream: #ffffff;
+      --warm-white: #fdfcfa;
+      --ink: #c5993b;
+      --ink-light: #c9a04a;
+      --ink-faded: #d4b06a;
+      --amber: #c5993b;
+      --amber-dark: #b08830;
+      --amber-light: #e2cc96;
+      --rust: #b8892e;
+      --sage: #c5a855;
+      --gold-deep: #a67c25;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: #ffffff;
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(197, 153, 59, 0.12);
+      transition: transform 0.3s ease;
+    }
+
+    nav .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.8rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    nav .nav-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav ul li a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faded);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--ink);
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 7rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+
+    .hero .subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-faded);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero .community-note {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--ink-faded);
+      max-width: 540px;
+      line-height: 1.6;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--amber));
+      animation: pulse-down 2s ease infinite;
+    }
+
+    @keyframes pulse-down {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+
+    /* ---- SECTIONS ---- */
+    section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-wide {
+      max-width: 1000px;
+    }
+
+    .section-full {
+      max-width: 100%;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 400;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      color: var(--ink);
+    }
+
+    .section-meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      color: var(--ink-faded);
+      margin-bottom: 2.5rem;
+      text-transform: lowercase;
+    }
+
+    p {
+      margin-bottom: 1.4rem;
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--amber);
+      margin: 4rem auto;
+    }
+
+    /* ---- BLOCKQUOTES ---- */
+    blockquote {
+      border-left: 2px solid var(--amber);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      font-style: italic;
+      color: var(--ink-light);
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    blockquote.pull-quote {
+      border: none;
+      padding: 0;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--ink);
+      max-width: 600px;
+      margin: 3rem auto;
+      line-height: 1.5;
+    }
+
+    /* ---- IMAGES ---- */
+    .img-full {
+      width: 100%;
+      max-width: 1000px;
+      margin: 3rem auto;
+      display: block;
+    }
+
+    .img-full img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: sepia(0.08) contrast(0.95);
+    }
+
+    .img-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      max-width: 1000px;
+      margin: 3rem auto;
+    }
+
+    .img-pair img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.08) contrast(0.95);
+    }
+
+    .img-caption {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 300;
+      color: var(--ink-faded);
+      text-align: center;
+      margin-top: 0.6rem;
+      letter-spacing: 0.03em;
+    }
+
+    figure {
+      margin: 3rem 0;
+    }
+
+    figure img {
+      width: 100%;
+      display: block;
+      filter: sepia(0.08) contrast(0.95);
+    }
+
+    figcaption {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 300;
+      color: var(--ink-faded);
+      text-align: center;
+      margin-top: 0.6rem;
+      letter-spacing: 0.03em;
+      font-style: italic;
+    }
+
+    /* ---- POEM ---- */
+    .poem {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      font-style: italic;
+      color: var(--ink-light);
+      padding: 2rem 0;
+    }
+
+    .poem p {
+      margin-bottom: 0.4rem;
+    }
+
+    .poem .stanza {
+      margin-bottom: 1.6rem;
+    }
+
+    /* ---- SACRED FIVE ---- */
+    .sacred-five {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: #fdf8ef;
+    }
+
+    .sacred-five ol {
+      list-style: none;
+      padding: 0;
+      max-width: 300px;
+      margin: 2rem auto;
+    }
+
+    .sacred-five ol li {
+      font-size: 1.4rem;
+      font-weight: 400;
+      padding: 0.6rem 0;
+      color: var(--ink);
+      border-bottom: 1px solid rgba(197, 153, 59, 0.15);
+    }
+
+    .sacred-five ol li:last-child {
+      border-bottom: none;
+    }
+
+    .sacred-five .meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      color: var(--ink-faded);
+      max-width: 500px;
+      margin: 1.5rem auto 0;
+      line-height: 1.7;
+    }
+
+    /* ---- TEACHINGS / SAYINGS ---- */
+    .sayings {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .saying {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(197, 153, 59, 0.15);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--ink-light);
+    }
+
+    .saying:last-child {
+      border-bottom: none;
+    }
+
+    /* ---- SURRICULUM ---- */
+    .surriculum-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .surriculum-list li {
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(197, 153, 59, 0.15);
+    }
+
+    .surriculum-list li strong {
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .surriculum-list li span {
+      font-size: 0.9rem;
+      color: var(--ink-faded);
+    }
+
+    /* ---- THIS IS IT (BOOK) ---- */
+    .book-section {
+      background: #3d2e12;
+      color: #f5e6c8;
+      padding: 5rem 2rem;
+    }
+
+    .book-section .inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .book-section h2 {
+      color: #f5e6c8;
+    }
+
+    .book-section .section-meta {
+      color: #d4b06a;
+    }
+
+    .book-section p {
+      color: rgba(245, 230, 200, 0.85);
+    }
+
+    .book-section blockquote {
+      border-color: #d4b06a;
+      color: #e8d5b0;
+    }
+
+    .endorsements {
+      margin: 2.5rem 0;
+      padding: 0;
+    }
+
+    .endorsements .endorsement {
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(212, 176, 106, 0.2);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: rgba(245, 230, 200, 0.7);
+      line-height: 1.7;
+    }
+
+    .endorsements .endorsement:last-child {
+      border-bottom: none;
+    }
+
+    .endorsements .endorsement .attribution {
+      font-style: normal;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      color: var(--amber);
+      letter-spacing: 0.05em;
+      display: block;
+      margin-top: 0.4rem;
+    }
+
+    /* ---- NOW SECTION ---- */
+    .now-section {
+      background: #fdf8ef;
+      padding: 5rem 2rem;
+    }
+
+    .now-section .inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* ---- COMMUNITY ---- */
+    .community-letter {
+      background: rgba(197, 153, 59, 0.05);
+      padding: 2rem;
+      margin: 2rem 0;
+      border-radius: 2px;
+    }
+
+    .community-letter .attribution {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: var(--ink-faded);
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.03em;
+    }
+
+    .community-letter p {
+      font-size: 0.95rem;
+      color: var(--ink-light);
+    }
+
+    .community-note-box {
+      background: var(--warm-white);
+      border: 1px solid rgba(197, 153, 59, 0.15);
+      padding: 2rem;
+      margin: 2.5rem 0;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* ---- PHOTO GRID ---- */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      max-width: 1000px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    .photo-grid figure {
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .photo-grid figure img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .photo-grid figure:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-grid figure figcaption {
+      padding: 0.5rem 0;
+    }
+
+    /* ---- FURTHER READING ---- */
+    .reading-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .reading-list li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(197, 153, 59, 0.15);
+      font-size: 0.9rem;
+      color: var(--ink-light);
+    }
+
+    .reading-list li:last-child {
+      border-bottom: none;
+    }
+
+    .reading-list a {
+      color: var(--amber-dark);
+      text-decoration: none;
+      border-bottom: 1px solid var(--amber-light);
+      transition: border-color 0.3s;
+    }
+
+    .reading-list a:hover {
+      border-color: var(--amber-dark);
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      text-align: center;
+      padding: 4rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      color: var(--ink-faded);
+      line-height: 1.9;
+      letter-spacing: 0.02em;
+      border-top: 1px solid rgba(197, 153, 59, 0.15);
+    }
+
+    /* ---- EDITORS NOTE ---- */
+    .ed-note {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      color: var(--ink-faded);
+      font-style: italic;
+      line-height: 1.6;
+      margin: 1rem 0;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      html { font-size: 16px; }
+
+      .hero h1 { font-size: 4rem; letter-spacing: 0.2em; }
+
+      nav ul { gap: 1rem; }
+      nav ul li a { font-size: 0.6rem; }
+
+      section { padding: 3rem 1.5rem; }
+
+      .img-pair { grid-template-columns: 1fr; }
+
+      .photo-grid {
+        grid-template-columns: 1fr 1fr;
+        padding: 0 1.5rem;
+      }
+
+      h2 { font-size: 1.8rem; }
+
+      blockquote.pull-quote { font-size: 1.3rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 3rem; }
+
+      nav .nav-inner {
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      nav ul {
+        justify-content: center;
+        gap: 0.8rem;
+      }
+
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-grid figure img {
+        height: 200px;
+      }
+    }
+
+    /* ---- IMAGE PLACEHOLDERS ---- */
+    .img-placeholder {
+      background: linear-gradient(135deg, #f5e6c8 0%, #ffffff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      color: var(--ink-faded);
+      letter-spacing: 0.05em;
+      text-transform: lowercase;
+      font-style: italic;
+    }
+
+    .img-placeholder.dark {
+      background: linear-gradient(135deg, #3d2e12 0%, #2a1e0a 100%);
+      color: rgba(212, 176, 106, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-title">SUR</div>
+      <ul>
+        <li><a href="#who">Who Is SUR</a></li>
+        <li><a href="#born">Born Max Singer</a></li>
+        <li><a href="#this-is-it">This is It</a></li>
+        <li><a href="#freedom">Freedom to Play</a></li>
+        <li><a href="#surriculum">SURriculum</a></li>
+        <li><a href="#teachings">Teachings</a></li>
+        <li><a href="#now">Now</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#photos">Photos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>SUR</h1>
+    <p class="subtitle">Northeast Los Angeles</p>
+    <p class="community-note">
+      This page was built by members of the SUR community to preserve and honor his living teachings. He would probably find the whole thing unnecessary. We disagree.
+    </p>
+    <div class="scroll-indicator"></div>
+  </div>
+
+  <!-- WHO IS SUR -->
+  <section id="who">
+    <h2>Who Is SUR?</h2>
+    <p class="section-meta">compiled by the community, last updated 2023</p>
+
+    <p>Born Max Singer in Chicago in 1939, SUR arrived in the world as someone destined, by every outward measure, to succeed. Valedictorian, athlete, Stanford-bound — until his father's sudden breakdown shattered the blueprint and left him without a map. What followed was a lifelong commitment to the search: from acting studios in Los Angeles, psychedelics on the California coast, years moving through Japan, India, Nepal and Southeast Asia, immersing himself in Kabuki, Tibetan Cham, the physical theater of Grotowski, the teachings of masters he both revered and rejected. He was not looking for a religion. He was looking for the thing underneath all religions — the place where the performed self finally falls away and what remains is simply, startlingly, here.</p>
+
+    <p>That discovery — or rather, that ongoing practice of undiscovery — became the foundation of everything SUR has taught for the past four decades in the hills of Highland Park. His work rests on a radical and joyful premise: that the ego is not an enemy to be defeated but a role to be seen through, and that the fastest path to the soul is not renunciation but play. The SURriculum he developed — SURpassing Ego, SURenity, SURvice, SURrender, SURcularity — maps five facets of a single journey: from the defended, performing Self toward the open, luminous awareness that was always already present. He is 84 years old. He is still teaching. His door is always open.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- BORN IN THE BODY OF MAX SINGER -->
+  <section id="born">
+    <h2>Born in the Body of Max Singer</h2>
+    <p class="section-meta">SUR in his own words, from <em>This is It</em>, 1975</p>
+
+    <figure>
+      <div class="img-placeholder" style="min-height: 400px;">SUR in the garden, Highland Park — photo forthcoming</div>
+      <figcaption>the garden, Highland Park, date unknown</figcaption>
+    </figure>
+
+    <blockquote>
+      "I was born in the body of a boy they named Max Singer. They were my parents Stanley and Rose. I was taught how to be a good boy so that Max Singer could be a shining star who reflected brightly back on his proud parents. I knew nothing but the solid plan laid before me. It was presented as irrefutable. If you followed it, it would, in turn, provide. If you didn't, you would be cast out, a miserable reject. I didn't think much about the outcasts back then, only the golden boys, who I'd one day become."
+    </blockquote>
+
+    <div class="divider"></div>
+
+    <h3>The First Crack</h3>
+    <p class="section-meta">SUR in his own words, from <em>This is It</em>, 1975</p>
+
+    <p>My golden years continued into college at Stanford. I was now following in my father's footsteps with plans to attend Harvard Law. But it was then that a crack appeared.</p>
+
+    <p>My father, a respected, fearsome corporate lawyer, had suffered an acute nervous breakdown. Without warning, his brilliant mind collapsed. I would learn later of a series of mishandled deals and mounting pressures that led to his descent. But at that time it came completely out of the blue.</p>
+
+    <p>I returned home to find my father in the grips of this phantom illness. He had refused to eat and spent most of his days pacing or staring out the window at the towering trees in his backyard in a house he had lived in for thirty years. He was desperate for their leaves to sprout, convinced they were dead and rotten and would come tumbling down as the world seemed to be all around.</p>
+
+    <p>It was a crack. And through that crack came a piercing light. A light I couldn't take in, and from which I had to turn. But I couldn't ignore it either. Even if I wanted to, it was seared in my consciousness.</p>
+
+    <div class="divider"></div>
+
+    <h3>The Big Act</h3>
+
+    <p>Max left Stanford without a plan and landed in Los Angeles, where he found his way into the orbit of Lee Strasberg — the great acting teacher whose Method had already reshaped American theater. What Strasberg taught was not technique but excavation. The actor's job was to locate genuine truth — not to perform feeling but to feel it, in real time, in front of an audience.</p>
+
+    <p>For Max this was not just a craft but a revelation. Here was a tradition that treated the self as both subject and instrument, that demanded you examine the gap between who you performed yourself to be and who you actually were. And somewhere in that gap, a question lodged itself that he would spend the rest of his life answering: <em>what is left when the performance stops?</em> If the self is always performing, what is the self when no one is watching?</p>
+
+    <p>These were not, he would come to understand, acting questions. They were spiritual ones.</p>
+
+    <figure>
+      <div class="img-placeholder" style="min-height: 500px;">SUR portrait — beads, long hair, that look — photo forthcoming</div>
+      <figcaption>SUR, date unknown</figcaption>
+    </figure>
+
+    <div class="divider"></div>
+
+    <h3>Big Sur. The First Opening.</h3>
+
+    <p>Through a fellow acting student, Blake Hazard, Max found himself on the rugged coast of Big Sur for a winter holiday. Blake's uncle — or something like an uncle — was a man named Gustave Strauss: linguist, painter, architect, and "perhaps a fugitive of the law," hiding out in a stone cabin on the edge of the Pacific.</p>
+
+    <p>That night, during a ceremony Gustave prepared — photograph on an altar, candle, crushed herbs, a hawk's feather, a mirror, and a mushroom tea from Oaxaca — Max underwent something he could not quite name. He writes of the Bonbo drum, of Gustave's voice rising like a bird through the storm, of looking at his own face in a picture frame and the many masks it contained. He woke up a different person.</p>
+
+    <blockquote class="pull-quote">
+      "I had not found the answer per se, but rather had dwelled in the space where the question dawned."
+    </blockquote>
+
+    <div class="divider"></div>
+
+    <h3>The Far East. The Guru. The Bus.</h3>
+
+    <p>What followed was years of pilgrimage — Japan, India, Nepal, Southeast Asia. Max immersed himself in Japanese Kabuki theater, Chinese Opera, Tibetan Cham and Chöd practices. He became a kind of social anthropologist of the self: tracking everywhere the human being had tried to break through its own performance, to find what lay beneath.</p>
+
+    <p>He encountered many teachers. One, a legendary guru with a large following of Indians and Westerners alike, struck Max as deeply troubling — not because he was false, but perhaps because he was too real. Max was repelled. He fled the ashram and boarded the first bus leaving, not knowing its destination.</p>
+
+    <p>The bus went off the mountain road. It was stopped from falling into the abyss by a single tree — neither big nor small. The passengers were unharmed. Max climbed out onto the road above the gorge and in the ringing silence, on the edge of nothing, it arrived.</p>
+
+    <p>The name came to him: <strong>SUR</strong>.</p>
+
+    <p class="ed-note">[Various accounts of this moment exist in the community. Some say he spoke the name aloud immediately. Others who were on that bus say he didn't speak at all for a very long time. — ed.]</p>
+
+    <figure>
+      <div class="img-placeholder" style="min-height: 350px;">the Highland Park property — string lights, wooden stage, hills beyond — photo forthcoming</div>
+      <figcaption>past the geodesic dome, Highland Park property, date unknown</figcaption>
+    </figure>
+  </section>
+
+  <!-- THIS IS IT -->
+  <div class="book-section" id="this-is-it">
+    <div class="inner">
+      <h2>This is It</h2>
+      <p class="section-meta">by SUR (1975) — A Certain Curtain Book</p>
+
+      <p>First published 1975 by A Certain Curtain Book, a small press out of Silver Lake. It sold a few hundred copies through independent bookstores, then stopped being sold at all. What happened next is harder to explain: it kept moving. Photocopied, dog-eared, left on windowsills, pressed into hands at the right moment. By the early 1980s it had quietly become one of those books — the kind that finds you rather than the other way around.</p>
+
+      <p>It has never been reprinted. Copies surface occasionally on eBay, at estate sales, in boxes left outside Goodwill.</p>
+
+      <div class="endorsements">
+        <div class="endorsement">
+          "A most illuminating guide to living an authentic life through play."
+          <span class="attribution">— Alan Watts</span>
+        </div>
+        <div class="endorsement">
+          "The most honest thing written about waking up since nobody knows when."
+          <span class="attribution">— Ram Dass</span>
+        </div>
+        <div class="endorsement">
+          "SUR understands something Grotowski understood: that the body in performance is the fastest road to the dissolved self."
+          <span class="attribution">— Jerzy Grotowski</span>
+        </div>
+        <div class="endorsement">
+          "Read this instead of calling your therapist."
+          <span class="attribution">— Allen Ginsberg, reportedly, to a student</span>
+        </div>
+        <div class="endorsement">
+          Krishnamurti, when reportedly shown a copy in the late 1970s, is said to have read the first page, laughed, and handed it back without comment. We choose to take that as an endorsement.
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="color: #f5e6c8;">
+        "This is it. This is what? This is. It!"
+      </blockquote>
+
+      <p>From the opening pages:</p>
+
+      <blockquote>
+        It's not over there. You're not going to find it on the road. Around some corner. Down someone's pants. It's not on top of the mountain. On the guru's tongue. Or in a hit of acid.<br><br>
+        It's right here. Right now. This is it!
+      </blockquote>
+
+      <div style="width: 60px; height: 1px; background: var(--amber); margin: 3rem auto;"></div>
+
+      <h3 style="color: #f5e6c8;">A Poem that is Like a Dream</h3>
+      <p class="section-meta">from <em>This is It</em></p>
+
+      <div class="poem" style="color: var(--amber-light);">
+        <div class="stanza">
+          <p>When the wheel turns</p>
+          <p>One final time</p>
+          <p>And out go the lights</p>
+          <p>On this breath</p>
+        </div>
+        <div class="stanza">
+          <p>And all the little scraps and plans</p>
+          <p>Are sent atumble.</p>
+          <p>And not just the little bits of thought and attention</p>
+          <p>But whole swaths of years and ages</p>
+          <p>Crushed and obliterated.</p>
+        </div>
+        <div class="stanza">
+          <p>And your tiny so called achievements</p>
+          <p>The few fleeting peaks</p>
+          <p>And all the ordinary flittering and dicking around</p>
+          <p>Pulled apart and flattened.</p>
+        </div>
+        <div class="stanza">
+          <p>And your most precious loves,</p>
+          <p>Your loves!</p>
+          <p>The first and last.</p>
+          <p>Mother, lover and child</p>
+          <p>Washed and dissolved.</p>
+        </div>
+        <div class="stanza">
+          <p>And most of all the purported You</p>
+          <p>Rendered an amnesiac.</p>
+        </div>
+        <div class="stanza">
+          <p>And these words and concepts</p>
+          <p>Overwhelmed and transmuted</p>
+          <p>into an idiot's babble.</p>
+        </div>
+        <div class="stanza">
+          <p>And then,</p>
+          <p>Static.</p>
+        </div>
+        <div class="stanza">
+          <p>And yet</p>
+          <p>Yet</p>
+          <p>There is here some coming home.</p>
+        </div>
+        <div class="stanza">
+          <p>At once utterly alien and impossibly strange,</p>
+          <p>Yet deeply familiar and deeper still</p>
+          <p>than the oceans of this dream.</p>
+        </div>
+        <div class="stanza">
+          <p>And a surer sense that here is the primordial love song,</p>
+          <p>The songs of songs beneath the ocean of oceans.</p>
+        </div>
+        <div class="stanza">
+          <p>And we have been caught but for an instant</p>
+          <p>In the seafoam dream on a tiny bubble</p>
+          <p>Dreamt by no one</p>
+          <p>But the self-arising unborn, undying sleeping Giant</p>
+          <p>Who is All</p>
+          <p>And from whom all arises and fades away</p>
+          <p>All our everything</p>
+          <p>And all our most precious nothing at all.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REAL FAKE -->
+  <section>
+    <figure>
+      <div class="img-placeholder" style="min-height: 450px;">SUR seated on cushion, white clothes, golden curtain — teaching — photo forthcoming</div>
+      <figcaption>SUR teaching, circa late 1970s</figcaption>
+    </figure>
+
+    <h3>From "Real Fake"</h3>
+    <p class="section-meta">a talk given at the Highland Park house, date unknown</p>
+
+    <p>We are all just real fakes. And that's a good thing. It really is. Because the real thing we're presenting to the world — the thing we want everyone to stroke and praise and worship, the thing that our mommies and daddies abused and betrayed, the thing that we'll kill for and die for — well, the dirty little secret is, we hate that thing.</p>
+
+    <p>Well, I'm here to tell you that getting found out is the happy ending to this ridiculous little story.</p>
+
+    <p>So the good news is, the story of You can end right now. Now you can say, "I'm a real fake." Doesn't that feel better.</p>
+
+    <p>Put down the old mask, and fashion anew. They're both masks, of course, but we're not pretending anymore.</p>
+
+    <blockquote class="pull-quote">
+      And now let's pretend!<br>Now it is time to play!
+    </blockquote>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FREEDOM TO PLAY -->
+  <section id="freedom">
+    <h2>Freedom to Play. Play to Freedom.</h2>
+    <p class="section-meta">SUR's core teaching on mask, performance, and the dissolution of self</p>
+
+    <p>At the heart of SUR's teaching is a deceptively simple proposition: the self we defend so ferociously is itself a performance. Not a lie exactly — but a role. A mask we have mistaken for a face.</p>
+
+    <p>If that is so, he reasons, then the fastest way through the defended self is not meditation, not therapy, not years of sitting with a teacher — but play. Consciously, deliberately, joyfully putting on another mask. And another. And another. Until the mask-wearer is revealed.</p>
+
+    <p>This has been the cornerstone of the playshops SUR has run for decades at the Highland Park property: group mask-making, performance, ritual, and ceremony drawn from the traditions he studied — Kabuki, Cham, Greek theater, Commedia dell'Arte, and the physical theater of Grotowski — reframed not as art but as a direct path to presence.</p>
+
+    <figure>
+      <div class="img-placeholder" style="min-height: 350px;">mask ceremony — bandana, handmade masks near the screen door — photo forthcoming</div>
+      <figcaption>mask ceremony, date unknown</figcaption>
+    </figure>
+
+    <figure>
+      <div class="img-placeholder" style="min-height: 350px;">silhouettes, hands raised at sunset — after the ceremony — photo forthcoming</div>
+      <figcaption>after the ceremony, Highland Park hills, date unknown</figcaption>
+    </figure>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SURRICULUM -->
+  <section id="surriculum">
+    <h2>The SURriculum</h2>
+    <p class="section-meta">the curriculum SUR developed over four decades of teaching</p>
+
+    <ul class="surriculum-list">
+      <li>
+        <strong>SURpassing Ego</strong>
+        <span>Go beyond your limited sense of self and embrace your true potential. By transcending the ego, you can experience a deeper connection with the Divine and contribute positively to the world. "You are not a drop in the ocean. You are the entire ocean in a drop." — Rumi</span>
+      </li>
+      <li>
+        <strong>SURenity</strong>
+        <span>The journey from Role to Soul. Behind the form lies the formless. As we follow the breath into the soul's depths, we find that beneath the roles we've played, there is a radiant light, a divine essence that has been with us all along.</span>
+      </li>
+      <li>
+        <strong>SURvice</strong>
+        <span>The true temple is built in your heart. It looks like how you treat others. More than just a selfless act of giving — it is an essential spiritual practice that opens our hearts, dissolves our ego, and fosters a profound connection with the divine. In serving others, we are also serving ourselves.</span>
+      </li>
+      <li>
+        <strong>SURrender</strong>
+        <span>SURrender to the Great Cosmic Giggle. When you have exhausted all attempts to catch "it," to control "it," to make "it" all better — you give up (<em>sur + render</em>) to the horrific beauty that there is nothing to do. "IT" is perfect. The design is flawless. You are it. It is this. This is it.</span>
+      </li>
+      <li>
+        <strong>SURcularity</strong>
+        <span>The return. Recognizing that the journey was always circular, always arriving where it began. You are here to awaken from the illusion of your own separateness.</span>
+      </li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TEACHINGS -->
+  <section id="teachings">
+    <h2>Selected Teachings &amp; Sayings</h2>
+    <p class="section-meta">collected over the years by community members</p>
+
+    <div class="sayings">
+      <div class="saying">"Enlightenment is easy. You just have to give up everything."</div>
+      <div class="saying">"Enlightenment is boring. There's nothing to grab onto and your ego will hate it."</div>
+      <div class="saying">"You have nothing to fear because there's nothing here. That something you've been building up all these years is a honey trap."</div>
+      <div class="saying">"What follows is the tale of a Seeker. The details might seem to belong to my particular story, but it's really no different than yours."</div>
+      <div class="saying">"The tree was the point. One tree. Just the right size. Just the right place. You don't arrange that. And once you really understand that, you can relax."</div>
+    </div>
+  </section>
+
+  <!-- SACRED FIVE -->
+  <div class="sacred-five">
+    <h2>The Sacred Five</h2>
+    <p class="meta">A mantra system developed by SUR and embodied by his students who recite it as a daily practice.</p>
+    <ol>
+      <li>Who Am I?</li>
+      <li>How are You?</li>
+      <li>I Love You.</li>
+      <li>Let's Play.</li>
+      <li>Let it Go.</li>
+    </ol>
+  </div>
+
+  <!-- NOW -->
+  <div class="now-section" id="now">
+    <div class="inner">
+      <h2>Now</h2>
+      <p class="section-meta">photographs from the Highland Park house, 2022–2023</p>
+
+      <p>SUR has largely stopped traveling. He doesn't need to. The community comes to him — old students, new ones, people who found a battered copy of <em>This is It</em> at an estate sale and tracked down the address. He receives them in bed, or on good days in the garden, in the ornate white rocking chair that has been there longer than anyone can remember.</p>
+
+      <p>He is sick. His body is slowing down in ways that are not reversible. He knows this and does not appear troubled by it. Those who sit with him now report that he is, if anything, more present than ever — not performing equanimity, just plainly, visibly there. Still funny. Still direct. Still, occasionally, exasperating.</p>
+
+      <p>He has not said much about what is coming. When someone recently asked him how he was feeling about it all, he looked out the window for a moment and said:</p>
+
+      <blockquote class="pull-quote">"The wheel is turning. That's what wheels do."</blockquote>
+
+      <figure>
+        <div class="img-placeholder" style="min-height: 400px;">SUR in the rocking chair, cradling someone, garden behind — photo forthcoming</div>
+        <figcaption>SUR at the Highland Park house. Still teaching.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-placeholder" style="min-height: 400px;">SUR in bed, laughing, beads around his neck, pink pillows — photo forthcoming</div>
+        <figcaption>2023. Laughing. He does a lot of that.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="img-placeholder" style="min-height: 500px;">SUR reflected — multiple exposures in golden light through glass — photo forthcoming</div>
+        <figcaption>reflected in the glass panels of the Highland Park house</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- COMMUNITY -->
+  <section id="community">
+    <h2>From the Community</h2>
+    <p class="section-meta">from the mask ceremony archive</p>
+
+    <p>The annual mask ceremony continues. It has grown into something nobody quite planned — community members make their own masks, often overnight, and gather on the Highland Park property as the sun goes down. There is no script. SUR sometimes appears, sometimes doesn't. In recent years he has watched from the window or been carried out in a chair to sit at the edge of things. He seems to like it there.</p>
+
+    <p class="ed-note">[We're still collecting photos and accounts. If you participated in any of the playshops or ceremonies and want to contribute, please write to us. — ed.]</p>
+
+    <figure>
+      <div class="img-placeholder" style="min-height: 350px;">double-exposure, someone in a sun hat among the trees, working the land — photo forthcoming</div>
+      <figcaption>working the land, Highland Park, date unknown</figcaption>
+    </figure>
+
+    <div class="community-letter">
+      <p class="attribution">From L.H., Highland Park, posted 2018</p>
+      <p>I first read <em>This is It</em> in 1991 at a house in Topanga Canyon. Someone had left it on a windowsill. I thought it was a joke at first. I read it twice that weekend and then drove to Highland Park looking for SUR. I found him in his garden. He didn't seem surprised to see me. That was twenty-seven years ago. I'm still here.</p>
+    </div>
+
+    <div class="community-letter">
+      <p class="attribution">From R.M., sent by email, 2007</p>
+      <p>SUR told me once that the bus accident wasn't the point. "The tree was the point," he said. "One tree. Just the right size. Just the right place. You don't arrange that. That's not yours to arrange. And once you really understand that, you can relax." I've been thinking about that tree ever since.</p>
+    </div>
+
+    <div class="community-note-box">
+      <strong>Added by the community, 2023:</strong><br><br>
+      He is still here. If you are thinking about coming, come now. He is not always well enough for long visits, but he is well enough. Bring something to eat. Don't stay too long. He will probably tell you something that takes years to understand, and then laugh at his own joke, and then fall asleep while you're still sitting there. That's how it goes. It's enough.
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PHOTOS -->
+  <section class="section-wide" id="photos">
+    <h2>Photos</h2>
+    <p class="section-meta">If you have photos of SUR or community gatherings, please send them to us</p>
+
+    <div class="photo-grid">
+      <figure>
+        <div class="img-placeholder" style="height: 250px;">people lying in a circle, overhead view — playshop</div>
+        <figcaption>playshop, date unknown</figcaption>
+      </figure>
+      <figure>
+        <div class="img-placeholder" style="height: 250px;">woman holding a clay mask sculpture — mask work</div>
+        <figcaption>mask work, date unknown</figcaption>
+      </figure>
+      <figure>
+        <div class="img-placeholder" style="height: 250px;">group photo, golden sunset, a dozen people — community gathering</div>
+        <figcaption>community gathering, date unknown</figcaption>
+      </figure>
+      <figure>
+        <div class="img-placeholder" style="height: 250px;">woman holding baby outdoors — in the garden</div>
+        <figcaption>in the garden, date unknown</figcaption>
+      </figure>
+      <figure>
+        <div class="img-placeholder" style="height: 250px;">group eating at long outdoor table — communal meal</div>
+        <figcaption>communal meal, date unknown</figcaption>
+      </figure>
+      <figure>
+        <div class="img-placeholder" style="height: 250px;">the natural pond, reeds, lush garden, the house beyond</div>
+        <figcaption>the garden, Highland Park</figcaption>
+      </figure>
+      <figure>
+        <div class="img-placeholder" style="height: 250px;">two people with video camera, beads and glasses — filming</div>
+        <figcaption>SUR filming, date unknown</figcaption>
+      </figure>
+      <figure>
+        <div class="img-placeholder" style="height: 250px;">double-exposure portrait, woman with leaves — the mask behind the mask</div>
+        <figcaption>the mask behind the mask</figcaption>
+      </figure>
+      <figure>
+        <div class="img-placeholder" style="height: 250px;">the ornate white rocking chair, alone in the garden, pink flowers</div>
+        <figcaption>the chair, Highland Park</figcaption>
+      </figure>
+    </div>
+
+    <p class="ed-note" style="text-align: center; margin-top: 2rem;">Most of the older photographs came from boxes in the Highland Park house. Nobody is entirely sure who took them. A few were found folded in a copy of <em>This is It</em> that turned up at an estate sale in Pasadena in 2019. If you recognize yourself or anyone else, please write to us.</p>
+  </section>
+
+  <!-- THE PROPERTY -->
+  <section class="section-wide" style="text-align: center;">
+    <h2>The Property</h2>
+    <p class="section-meta">Northeast Los Angeles — the hills, the stage, the garden, the view</p>
+
+    <div class="img-pair" style="max-width: 1000px; margin: 2rem auto;">
+      <div class="img-placeholder" style="min-height: 300px;">the colorful stage — pink, yellow, green shutters — pampas grass — Highland Park hills beyond</div>
+      <div class="img-placeholder" style="min-height: 300px;">the outdoor deck — string lights, lanterns, tablecloths — set for gathering</div>
+    </div>
+
+    <figure style="max-width: 1000px; margin: 2rem auto;">
+      <div class="img-placeholder" style="min-height: 350px;">the view from the property — all of Los Angeles spread out below, downtown skyline in the haze</div>
+      <figcaption>the view from the hill, Highland Park</figcaption>
+    </figure>
+
+    <figure style="max-width: 600px; margin: 2rem auto;">
+      <div class="img-placeholder" style="min-height: 300px;">chalkboard task list — "SUR" — lasagna compost, bagging mulch, weeding, chop fire wood, build chest, cobb bricks — "please put tools back when finished"</div>
+      <figcaption>SURvice, daily</figcaption>
+    </figure>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FURTHER READING -->
+  <section>
+    <h2>Further Reading</h2>
+    <ul class="reading-list">
+      <li><em>This is It</em> by SUR (1975, A Certain Curtain Book) — out of print</li>
+      <li>Interview with SUR recorded circa 1989 [cassette, partial transcript on request]</li>
+      <li><a href="https://en.wikipedia.org/wiki/Cham_dance" target="_blank" rel="noopener">Wikipedia: Cham dance</a></li>
+      <li><em>Machig Labdrön and the Foundations of Chöd</em>, Harding trans.</li>
+      <li>Stanislavski, <em>An Actor Prepares</em></li>
+      <li>Oreglia, <em>The Commedia dell'Arte</em></li>
+      <li>Grotowski, <em>Towards a Poor Theatre</em></li>
+    </ul>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      This page was assembled and is maintained by members of the SUR community in Northeast Los Angeles.<br>
+      We are not an organization. We do not have a mailing list you can join.<br>
+      If you found this page, you probably know someone who knows someone. That's how it works.
+    </p>
+    <br>
+    <p>
+      To contribute photos, writings, or memories, write to the community through the Highland Park address.
+    </p>
+    <br>
+    <p>
+      Page first created c. 2003. Updated many times since. Last updated 2023.
+    </p>
+  </footer>
+
+</body>
+</html>
